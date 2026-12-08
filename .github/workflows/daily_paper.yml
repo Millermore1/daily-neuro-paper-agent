@@ -2,8 +2,8 @@ name: Daily Neuroscience & Single-Cell Paper Agent
 
 on:
   schedule:
-    # UTC 00:30 = Beijing Time (UTC+8) 08:30 every day
-    - cron: "30 0 * * *"
+    # UTC 00:23 = Beijing Time (UTC+8) 08:23 every day (off-peak minute to avoid GitHub Actions :00/:30 queue drops)
+    - cron: "23 0 * * *"
   workflow_dispatch:
     inputs:
       days:
@@ -12,7 +12,7 @@ on:
         default: "1"
         type: string
       dry_run:
-        description: "Run in dry-run mode without sending webhook"
+        description: "Run in dry-run mode without sending webhook or email"
         required: false
         default: false
         type: boolean
